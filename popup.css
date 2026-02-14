@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f1f3f4;
+  --bg-tertiary: #e8eaed;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-disabled: #9aa0a6;
+  --border-color: #dadce0;
+  --accent-color: #1a73e8;
+  --accent-hover: #1557b0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #292a2d;
+    --bg-secondary: #35363a;
+    --bg-tertiary: #404244;
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --text-disabled: #5f6368;
+    --border-color: #5f6368;
+    --accent-color: #8ab4f8;
+    --accent-hover: #aecbfa;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  width: 380px;
+  min-height: 400px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.container {
+  padding: 12px;
+}
+
+/* Header */
+header {
+  margin-bottom: 12px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* System Switch */
+.system-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.system-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background-color: var(--bg-tertiary);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.system-switch-btn {
+  font-size: 11px;
+  padding: 3px 8px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.system-switch-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Main Card */
+.main-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-bar select,
+.filter-bar input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 12px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.filter-bar select:focus,
+.filter-bar input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.filter-bar select {
+  cursor: pointer;
+}
+
+/* Shortcuts List */
+.shortcuts-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.shortcut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.shortcut-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.shortcut-item.selected {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.shortcut-item.selected .shortcut-name,
+.shortcut-item.selected .shortcut-category,
+.shortcut-item.selected .key {
+  color: white;
+}
+
+.shortcut-item.selected .shortcut-category {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.shortcut-item.selected .key {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.shortcut-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.shortcut-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shortcut-category {
+  font-size: 10px;
+  color: var(--text-secondary);
+  background-color: var(--bg-tertiary);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.shortcut-keys {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.key {
+  padding: 2px 6px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Scrollbar */
+.shortcuts-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.shortcuts-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shortcuts-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+.shortcuts-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}

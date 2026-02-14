@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome 快捷键助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>Chrome 快捷键</h1>
+        <div class="system-switch">
+          <span id="system-badge" class="system-badge">Windows</span>
+          <button id="system-switch-btn" class="system-switch-btn">切换到 Mac</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-card">
+      <div class="filter-bar">
+        <select id="category-filter">
+          <option value="all">全部分类</option>
+          <option value="标签页">标签页</option>
+          <option value="窗口">窗口</option>
+          <option value="导航">导航</option>
+          <option value="开发者工具">开发者工具</option>
+          <option value="页面操作">页面操作</option>
+          <option value="编辑">编辑</option>
+        </select>
+        <input type="text" id="search-input" placeholder="搜索...">
+      </div>
+      <div id="shortcuts-list" class="shortcuts-list"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
